@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>오늘의 말씀 Premium</title>
+<link rel="icon" type="image/x-icon" href="free-icon-bible-388790.ico">
+<meta name="theme-color" content="#8ED8FF">
+
+<style>
+
+/* =========================
+   FONT
+========================= */
+
+@font-face {
+    font-family: 'OngleipParkDahyeon';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MaruBuri';
+    src: url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MaruBuri';
+    src: url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* =========================
+   COLOR SYSTEM
+========================= */
+
+:root{
+    --primary:#8EF6C5;
+    --secondary:#8ED8FF;
+    --accent:#5BA8FF;
+
+    --bg:#f7fbff;
+    --card:rgba(255,255,255,.78);
+    --text:#18304a;
+    --shadow:0 10px 40px rgba(0,0,0,.08);
+}
+
+.dark{
+    --bg:#08121f;
+    --card:rgba(15,23,42,.75);
+    --text:#f8fafc;
+    --shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+/* =========================
+   BASE
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'MaruBuri', serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:.3s;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(142,246,197,.25),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(142,216,255,.25),
+    transparent 40%),
+
+    linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255,255,255,.05) 100%);
+
+    pointer-events:none;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+
+    background-size:40px 40px;
+
+    pointer-events:none;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    background:
+    linear-gradient(
+    135deg,
+    #A8F5C2,
+    #8ED8FF
+    );
+
+    text-align:center;
+    color:white;
+    padding:90px 20px;
+}
+
+.hero h1{
+    font-size:clamp(2rem,5vw,4rem);
+    margin-bottom:15px;
+}
+
+.hero p{
+    opacity:.95;
+    font-size:1.1rem;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    max-width:950px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.card{
+    background:var(--card);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:var(--shadow);
+}
+
+.loading{
+    text-align:center;
+    padding:40px;
+}
+
+/* =========================
+   VERSE
+========================= */
+
+.verse{
+    font-family:'OngleipParkDahyeon';
+    font-size:clamp(2rem,4vw,3.5rem);
+    line-height:1.7;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.reference{
+    text-align:center;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.badge{
+    margin-top:15px;
+    text-align:center;
+    opacity:.7;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions{
+    margin-top:35px;
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-family:'MaruBuri';
+    transition:.25s;
+}
+
+.btn{
+    padding:14px 24px;
+    border-radius:999px;
+}
+
+.primary{
+    background:
+    linear-gradient(
+    135deg,
+    #8EF6C5,
+    #5BA8FF
+    );
+
+    color:white;
+    font-weight:bold;
+}
+
+.secondary{
+    background:white;
+}
+
+.dark .secondary{
+    background:#1e293b;
+    color:white;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================
+   FAVORITES
+========================= */
+
+.favorites{
+    margin-top:30px;
+}
+
+.favorite-item{
+    margin-top:10px;
+    padding:12px;
+    border-radius:12px;
+    background:rgba(255,255,255,.25);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.card{
+    padding:25px;
+}
+
+.hero{
+    padding:70px 20px;
+}
+
+}
+
+
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.tab{padding:10px 18px;border:none;border-radius:999px;background:white;cursor:pointer}
+.book-section{margin-top:30px}
+#searchBook{width:100%;padding:12px;border-radius:14px;border:none;margin:15px 0}
+#bookList{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.book-btn{padding:10px;border-radius:12px;background:rgba(255,255,255,.25);text-align:center}
+.hero{position:relative;overflow:hidden}
+.card{backdrop-filter:blur(30px)}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>📖 오늘의 말씀</h1>
+    <p>하나님의 말씀으로 하루를 시작하세요</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <div id="loading" class="loading">
+            성경 데이터를 불러오는 중...
+        </div>
+
+        <div id="content" style="display:none;">
+
+            <div id="verse" class="verse"></div>
+
+            <div id="reference" class="reference"></div>
+
+            <div class="badge">
+                ✨ 오늘의 말씀
+            </div>
+
+            <div class="actions">
+
+                <button class="btn primary" onclick="randomVerse()">
+                    🎲 새로운 말씀
+                </button>
+
+                <button class="btn secondary" onclick="saveFavorite()">
+                    ⭐ 즐겨찾기
+                </button>
+
+                <button class="btn secondary" onclick="shareVerse()">
+                    📤 공유하기
+                </button>
+
+                <button class="btn secondary" onclick="toggleDark()">
+                    🌙 다크모드
+                </button>
+
+            </div>
+
+            
+<div class="tabs">
+<button class="tab" onclick="showBooks('all')">전체</button>
+<button class="tab" onclick="showBooks('old')">구약</button>
+<button class="tab" onclick="showBooks('new')">신약</button>
+</div>
+
+<div class="book-section">
+<h3>📚 성경 66권 탐색</h3>
+<input id="searchBook" placeholder="성경 권 검색..." onkeyup="filterBooks()">
+<div id="bookList"></div>
+</div>
+
+<div class="favorites">
+                <h3>⭐ 저장한 말씀</h3>
+                <div id="favorites"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let bible = {};
+let currentKey = '';
+let currentText = '';
+
+const bookMap = {
+"창":"창세기","출":"출애굽기","레":"레위기","민":"민수기","신":"신명기",
+"수":"여호수아","삿":"사사기","룻":"룻기","삼상":"사무엘상","삼하":"사무엘하",
+"왕상":"열왕기상","왕하":"열왕기하","대상":"역대상","대하":"역대하",
+"스":"에스라","느":"느헤미야","에":"에스더","욥":"욥기","시":"시편",
+"잠":"잠언","전":"전도서","아":"아가","사":"이사야","렘":"예레미야",
+"애":"예레미야애가","겔":"에스겔","단":"다니엘","호":"호세아","욜":"요엘",
+"암":"아모스","옵":"오바댜","욘":"요나","미":"미가","나":"나훔",
+"합":"하박국","습":"스바냐","학":"학개","슥":"스가랴","말":"말라기",
+"마":"마태복음","막":"마가복음","눅":"누가복음","요":"요한복음",
+"행":"사도행전","롬":"로마서","고전":"고린도전서","고후":"고린도후서",
+"갈":"갈라디아서","엡":"에베소서","빌":"빌립보서","골":"골로새서",
+"살전":"데살로니가전서","살후":"데살로니가후서","딤전":"디모데전서",
+"딤후":"디모데후서","딛":"디도서","몬":"빌레몬서","히":"히브리서",
+"약":"야고보서","벧전":"베드로전서","벧후":"베드로후서",
+"요일":"요한일서","요이":"요한이서","요삼":"요한삼서",
+"유":"유다서","계":"요한계시록"
+};
+
+function prettyReference(ref){
+
+    const match = ref.match(/^([가-힣]+)(\d+):(\d+)$/);
+
+    if(!match) return ref;
+
+    const shortBook = match[1];
+    const chapter = match[2];
+    const verse = match[3];
+
+    return `${bookMap[shortBook] || shortBook} ${chapter}:${verse}`;
+}
+
+function seedFromDate(){
+
+    const today =
+    new Date().toISOString().split('T')[0];
+
+    let hash = 0;
+
+    for(let i=0;i<today.length;i++){
+        hash =
+        ((hash << 5) - hash)
+        + today.charCodeAt(i);
+    }
+
+    return Math.abs(hash);
+}
+
+function showVerse(key){
+
+    currentKey = key;
+    currentText = bible[key];
+
+    document.getElementById('verse').textContent =
+    currentText;
+
+    document.getElementById('reference').textContent =
+    prettyReference(key);
+}
+
+function todayVerse(){
+
+    const keys = Object.keys(bible);
+
+    const index =
+    seedFromDate() % keys.length;
+
+    showVerse(keys[index]);
+}
+
+function randomVerse(){
+
+    const keys = Object.keys(bible);
+
+    const random =
+    keys[Math.floor(Math.random()*keys.length)];
+
+    showVerse(random);
+}
+
+function toggleDark(){
+
+    document.body.classList.toggle('dark');
+
+    localStorage.setItem(
+        'darkMode',
+        document.body.classList.contains('dark')
+    );
+}
+
+function saveFavorite(){
+
+    let list =
+    JSON.parse(
+    localStorage.getItem('favorites') || '[]'
+    );
+
+    list.unshift({
+        ref:prettyReference(currentKey),
+        text:currentText
+    });
+
+    list = list.slice(0,20);
+
+    localStorage.setItem(
+    'favorites',
+    JSON.stringify(list)
+    );
+
+    renderFavorites();
+}
+
+function renderFavorites(){
+
+const list =
+JSON.parse(
+localStorage.getItem('favorites') || '[]'
+);
+
+document.getElementById('favorites').innerHTML =
+list.map((v,index)=>`
+<div class="favorite-item">
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:8px;
+    ">
+        <strong>${v.ref}</strong>
+
+        <button
+            onclick="deleteFavorite(${index})"
+            style="
+                background:#ef4444;
+                color:white;
+                border:none;
+                padding:6px 12px;
+                border-radius:8px;
+                cursor:pointer;
+            ">
+            삭제
+        </button>
+    </div>
+
+    ${v.text}
+
+</div>
+`).join('');
+}
+
+function deleteFavorite(index){
+
+let list =
+JSON.parse(
+localStorage.getItem('favorites') || '[]'
+);
+
+list.splice(index,1);
+
+localStorage.setItem(
+    'favorites',
+    JSON.stringify(list)
+);
+
+renderFavorites();
+}
+
+async function shareVerse(){
+
+    const text =
+`${prettyReference(currentKey)}
+
+${currentText}`;
+
+    if(navigator.share){
+
+        await navigator.share({
+            title:'오늘의 말씀',
+            text
+        });
+
+    }else{
+
+        await navigator.clipboard.writeText(text);
+
+        alert('복사되었습니다.');
+    }
+}
+
+
+const oldBooks=['창세기','출애굽기','레위기','민수기','신명기','여호수아','사사기','룻기','사무엘상','사무엘하','열왕기상','열왕기하','역대상','역대하','에스라','느헤미야','에스더','욥기','시편','잠언','전도서','아가','이사야','예레미야','에스겔','다니엘','호세아','요엘','아모스','오바댜','요나','미가','나훔','하박국','스바냐','학개','스가랴','말라기'];
+const newBooks=['마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한일서','요한이서','요한삼서','유다서','요한계시록'];
+function renderBooks(arr){const el=document.getElementById('bookList'); if(el) el.innerHTML=arr.map(v=>`<div class="book-btn">${v}</div>`).join('');}
+function showBooks(t){if(t==='old')renderBooks(oldBooks);else if(t==='new')renderBooks(newBooks);else renderBooks([...oldBooks,...newBooks]);}
+function filterBooks(){const q=document.getElementById('searchBook').value;renderBooks([...oldBooks,...newBooks].filter(v=>v.includes(q)));}
+
+showBooks('all');
+
+fetch('bible.json')
+.then(res=>res.json())
+.then(data=>{
+
+    bible = data;
+
+    document.getElementById('loading').style.display='none';
+    document.getElementById('content').style.display='block';
+
+    todayVerse();
+    renderFavorites();
+
+    if(localStorage.getItem('darkMode') === 'true'){
+        document.body.classList.add('dark');
+    }
+
+})
+.catch(err=>{
+
+    document.getElementById('loading').innerHTML =
+    'bible.json 파일을 찾을 수 없습니다.';
+});
+
+</script>
+
+</body>
+</html>
